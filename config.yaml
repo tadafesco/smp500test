@@ -1,0 +1,43 @@
+# S&P 500 DCA Purchase Timing Optimizer Configuration
+
+# Data settings
+ticker: "^GSPC"
+history_years: 15
+train_ratio: 0.7
+
+# Signal weights (should sum to 1.0)
+weights:
+  range_position: 0.20
+  mean_reversion: 0.25
+  rsi: 0.20
+  seasonality: 0.15
+  volatility: 0.20
+
+# Signal parameters
+sma_periods:
+  - 20
+  - 50
+rsi_period: 14
+rsi_oversold: 30
+rsi_overbought: 70
+volatility_window: 20
+
+# DCA settings
+monthly_investment: 1000.0
+naive_buy_day: 15
+
+# Contribution window (day of month)
+window_start: 1
+window_end: 15
+
+# Monitor settings
+check_interval_minutes: 60
+score_threshold: 0.65
+market_open_hour: 9     # Eastern time
+market_close_hour: 16   # Eastern time
+
+# Notifications
+notify_enabled: true
+
+# Logging
+log_file: "dca_optimizer.log"

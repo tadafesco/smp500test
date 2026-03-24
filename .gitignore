@@ -1,0 +1,6 @@
+cache/
+monitor_state.json
+dca_optimizer.log
+__pycache__/
+*.pyc
+.env
